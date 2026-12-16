@@ -1,19 +1,23 @@
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
 
-        String name = scanner.next();
-        double percentage = scanner.nextDouble();
-        int backlogs = scanner.nextInt();
-        int graduationYear = scanner.nextInt();
+        Scanner sc = new Scanner(System.in);
 
-        System.out.println("Candidate: " + name);
-        System.out.println("Percentage: " + percentage);
-        System.out.println("Backlogs: " + backlogs);
-        System.out.println("Graduation Year: " + graduationYear);
+        String name = sc.next();
+        double percentage = sc.nextDouble();
+        int backlogs = sc.nextInt();
+        int graduationYear = sc.nextInt();
 
-        scanner.close();
+        Candidate candidate = new Candidate(name, percentage, backlogs, graduationYear);
+
+        System.out.println("Candidate : " + candidate.getName());
+        System.out.println("Percentage : " + candidate.getPercentage());
+        System.out.println("Backlogs : " + candidate.getBacklogs());
+        System.out.println("Graduation year : " + candidate.getGraduationYear());
+
+        sc.close();
     }
 }
